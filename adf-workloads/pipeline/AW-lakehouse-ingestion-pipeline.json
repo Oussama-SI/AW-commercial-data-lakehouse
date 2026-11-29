@@ -33,7 +33,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "GetTables",
+						"activity": "set folder name",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -135,8 +135,9 @@
 								"secureOutput": false,
 								"secureInput": false
 							},
+							"userProperties": [],
 							"typeProperties": {
-								"notebookPath": "/Users/oussamabourrous2002@gmail.com/create-externale-table"
+								"notebookPath": "/Users/oussamabourrous2002@gmail.com/adf-notebooks/aw-bronze"
 							},
 							"linkedServiceName": {
 								"referenceName": "sbx_webilllian_training",
@@ -145,8 +146,57 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "Web1",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "ForEachTable",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
+			},
+			{
+				"name": "set folder name",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "GetTables",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "folder_nae",
+					"value": {
+						"value": "@formatDateTime(utcNow(), 'yyyy-MM-dd')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
+		"variables": {
+			"folder_nae": {
+				"type": "String"
+			}
+		},
 		"annotations": [],
 		"lastPublishTime": "2026-11-19T14:11:02Z"
 	},
