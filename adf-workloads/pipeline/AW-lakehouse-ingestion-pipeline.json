@@ -106,7 +106,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"FolderName": {
-											"value": "@concat('raw/', formatDateTime(utcNow(), 'yyyy-MM-dd'))",
+											"value": "@concat('raw/', variables('folder_name'))",
 											"type": "Expression"
 										},
 										"FileName": {
@@ -137,7 +137,18 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"notebookPath": "/Users/oussamabourrous2002@gmail.com/adf-notebooks/aw-bronze"
+								"notebookPath": "/Users/oussamabourrous2002@gmail.com/adf-notebooks/aw-bronze",
+								"baseParameters": {
+									"p_table": {
+										"value": "@item().table_name",
+										"type": "Expression"
+									},
+									"p_folder": {
+										"value": "@variables('folder_name')",
+										"type": "Expression"
+									},
+									"p_filename": "@concat(item().table_schema, '.', item().table_name, '.parquet')"
+								}
 							},
 							"linkedServiceName": {
 								"referenceName": "sbx_webilllian_training",
@@ -148,13 +159,13 @@
 				}
 			},
 			{
-				"name": "Web1",
+				"name": "Terminate_the_cluster",
 				"type": "WebActivity",
 				"dependsOn": [
 					{
-						"activity": "ForEachTable",
+						"activity": "Get_databricks_token",
 						"dependencyConditions": [
-							"Completed"
+							"Succeeded"
 						]
 					}
 				],
@@ -165,7 +176,22 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json",
+						"authorization": {
+							"value": "@concat('Bearer ', activity('Get_databricks_token').output.value)",
+							"type": "Expression"
+						}
+					},
+					"url": "https://adb-7405613658618803.3.azuredatabricks.net/api/2.1/clusters/delete",
+					"body": {
+						"value": "@json(concat('{\"cluster_id\":\"', pipeline().parameters.cluster_id, '\"}'))",
+						"type": "Expression"
+					}
+				}
 			},
 			{
 				"name": "set folder name",
@@ -184,16 +210,50 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "folder_nae",
+					"variableName": "folder_name",
 					"value": {
 						"value": "@formatDateTime(utcNow(), 'yyyy-MM-dd')",
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "Get_databricks_token",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "ForEachTable",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://kv-dbx-trining.vault.azure.net/secrets/dbx-webillian-training-access-adf/ac2ce9d9ca0748659c7a7a2fbc6c5f60?api-version=7.5",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
 			}
 		],
+		"parameters": {
+			"cluster_id": {
+				"type": "string",
+				"defaultValue": "1125-042017-71b8jfdu"
+			}
+		},
 		"variables": {
-			"folder_nae": {
+			"folder_name": {
 				"type": "String"
 			}
 		},
