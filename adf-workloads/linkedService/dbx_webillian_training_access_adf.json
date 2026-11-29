@@ -1,5 +1,5 @@
 {
-	"name": "AzureKeyVault1",
+	"name": "dbx_webillian_training_access_adf",
 	"properties": {
 		"annotations": [],
 		"type": "AzureKeyVault",
