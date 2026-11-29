@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: adventureworks_raw
+    description: Raw AdventureWorks external tables in Unity Catalog
+    database: dbx_webillian_training
+    schema: bronze
+
+    tables:
+      - name: address
+      - name: customer
+      - name: customeraddress
+      - name: product
+      - name: productcategory
+      - name: productdescription
+      - name: productmodel
+      - name: productmodelproductdescription
+      - name: salesorderdetail
+      - name: salesorderheader
