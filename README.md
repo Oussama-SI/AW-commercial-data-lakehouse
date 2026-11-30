@@ -23,10 +23,10 @@ The primary objective is to establish a centralized and scalable data platform t
               +------------------+
                        |
                        v
-              +------------------+
-              | Azure Data       |
-              | Factory (ADF)    |
-              +------------------+
+      +---------------------------------------+
+      |               ADLS Gen2               |
+      |  Container/raw/IngestionDay/*.parquet |
+      +---------------------------------------+
                        |
                        v
          +------------------------------+
