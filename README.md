@@ -1,7 +1,6 @@
-
 # AdventWork Commercial Data Lakehouse
 
-An end-to-end Azure Data Engineering project for building a modern, scalable, and reliable commercial data platform.
+An end-to-end Azure Data Engineering project for building a modern, scalable, and reliable commercial's data platform.
 
 ---
 
@@ -27,11 +26,11 @@ The primary objective is to establish a centralized and scalable data platform t
 
 The solution follows the **Medallion Architecture**, organizing data processing into three logical layers:
 
-| Layer | Description | Purpose |
-|:---|:---|:---|
-| Bronze | Raw Data | Ingest and preserve source data with minimal transformation. |
-| Silver | Cleansed Data | Clean, standardize, validate, and transform raw datasets. |
-| Gold | Curated Data | Produce business-oriented models and analytics-ready datasets. |
+| Layer  | Description   | Purpose                                                        |
+| :----- | :------------ | :------------------------------------------------------------- |
+| Bronze | Raw Data      | Ingest and preserve source data with minimal transformation.   |
+| Silver | Cleansed Data | Clean, standardize, validate, and transform raw datasets.      |
+| Gold   | Curated Data  | Produce business-oriented models and analytics-ready datasets. |
 
 ### Architecture Overview
 
@@ -50,56 +49,54 @@ The solution follows the **Medallion Architecture**, organizing data processing 
                        v
               +------------------+
               | Azure Databricks |
-              |    PySpark       |
+              |  External Table  |
               +------------------+
                        |
                        v
-        +--------------------------------+
-        |          BRONZE LAYER          |
-        |           Raw Data             |
-        |                                |
-        |  - Original source data        |
-        |  - Initial ingestion           |
-        |  - Historical preservation    |
-        +--------------------------------+
+         +------------------------------+
+         |      Azure Databricks        |
+         |        Bronze Layer          |
+         |                              |
+         |  - External Tables           |
+         |  - Pyspark Notebook ingest   |
+         |  - Historical preservation   |
+         +------------------------------+
                        |
                        v
-        +--------------------------------+
-        |          SILVER LAYER          |
-        |    Cleansed & Standardized     |
-        |                                |
-        |  - Data cleansing              |
-        |  - Schema standardization      |
-        |  - Data validation             |
-        |  - Deduplication               |
-        +--------------------------------+
+        +-------------------------------+
+        |         SILVER LAYER          |
+        |      dbt Stagging Layer       |
+        |                               |
+        |  - Data cleansing             |
+        |  - Schema standardization     |
+        |  - Data validation            |
+        |  - Deduplication              |
+        +-------------------------------+
+                       |
+                       | Unit Tests and Data Validation
                        |
                        v
         +--------------------------------+
         |           GOLD LAYER           |
-        |       Curated Data Models      |
+        |         dbt Marts layer        |
         |                                |
+        |  - Curated Data models         |
         |  - Business transformations    |
-        |  - Aggregations                |
         |  - Analytical datasets         |
         +--------------------------------+
                        |
-                       v
-              +------------------+
-              |       dbt        |
-              | Data Modeling    |
-              | Testing & Docs   |
-              +------------------+
+                       | Testing & Docs
                        |
                        v
-              +------------------+
-              | Analytics-Ready  |
-              |     Datasets     |
-              +------------------+
+        +---------------------------+
+        |  Pwer BI : Semantic Model |
+        |           DAX             |
+        |    Calculation groups     |
+        |    User friendly names    |
+        +---------------------------+
                        |
                        v
-              Business Intelligence
-                & Reporting
+              Power BI : Reporting
 ```
 
 ### Medallion Architecture Layers
@@ -150,38 +147,25 @@ Key responsibilities:
 
 ## Data Pipeline
 
-The data pipeline follows an end-to-end architecture that connects source systems to analytics-ready datasets.
-
-### Pipeline Workflow
-
-1. **Source Extraction:** Extract commercial data from Azure SQL Database.
-2. **Data Ingestion:** Use Azure Data Factory to orchestrate ingestion workflows.
-3. **Data Processing:** Leverage Azure Databricks and PySpark for distributed processing.
-4. **Bronze Processing:** Store ingested data in its raw form using Delta Lake.
-5. **Silver Processing:** Clean, validate, standardize, and transform datasets.
-6. **Gold Processing:** Generate curated and business-oriented datasets.
-7. **Data Modeling:** Use dbt to implement analytical models, tests, and documentation.
-8. **Analytics Consumption:** Deliver analytics-ready datasets for reporting and business intelligence.
-
----
+![Azure Data Factory Pipeline](docs/images/adf_data_pipeline.png)
 
 ## Technology Stack
 
 The project uses the following technologies:
 
-| Category | Technology |
-|:---|:---|
-| Cloud Platform | Microsoft Azure |
-| Source Database | Azure SQL Database |
-| Data Integration | Azure Data Factory |
-| Data Processing | Azure Databricks |
-| Programming Languages | Python, PySpark, SQL |
-| Storage Format | Delta Lake |
-| Data Transformation | dbt |
-| Data Architecture | Medallion Architecture |
-| Data Orchestration | Azure Data Factory |
-| Data Quality | dbt Tests and PySpark Validation |
-| Data Modeling | dbt |
+| Category              | Technology                       |
+| :-------------------- | :------------------------------- |
+| Cloud Platform        | Microsoft Azure                  |
+| Source Database       | Azure SQL Database               |
+| Data Integration      | Azure Data Factory               |
+| Data Processing       | Azure Databricks                 |
+| Programming Languages | Python, PySpark, SQL             |
+| Storage               | Parquet, Delta Lake              |
+| Data Transformation   | dbt                              |
+| Data Architecture     | Medallion Architecture           |
+| Data Orchestration    | Azure Data Factory               |
+| Data Quality          | dbt Tests and PySpark Validation |
+| Data Modeling         | dbt                              |
 
 ### Technology Overview
 
@@ -268,11 +252,11 @@ The repository follows a modular structure to separate orchestration, data proce
 ```text
 adventwork-commercial-data-lakehouse/
 │
-├── adf/
+├── adf-worklowds/
 │   └── pipelines/
 │       └── README.md
 │
-├── databricks/
+<!-- ├── databricks/
 │   │
 │   ├── bronze/
 │   │   └── README.md
@@ -282,7 +266,7 @@ adventwork-commercial-data-lakehouse/
 │   │
 │   └── gold/
 │       └── README.md
-│
+│-->
 ├── dbt/
 │   │
 │   ├── models/
@@ -294,24 +278,27 @@ adventwork-commercial-data-lakehouse/
 │   └── dbt_project.yml
 │
 ├── docs/
-│   └── architecture/
-│       └── README.md
+│   ├── architecture/
+│   |   └── README.md
+|   └── images/
+|       └──
+|       └──
 │
 └── README.md
 ```
 
 ### Directory Description
 
-| Directory | Description |
-|:---|:---|
-| `adf/pipelines/` | Contains Azure Data Factory pipeline definitions and orchestration configurations. |
-| `databricks/bronze/` | Contains notebooks and scripts for raw data ingestion. |
-| `databricks/silver/` | Contains notebooks and scripts for data cleansing and standardization. |
-| `databricks/gold/` | Contains notebooks and scripts for curated business datasets. |
-| `dbt/models/` | Contains analytical data models. |
-| `dbt/tests/` | Contains data quality and validation tests. |
-| `dbt/macros/` | Contains reusable SQL macros. |
-| `docs/architecture/` | Contains architecture diagrams and technical documentation. |
+| Directory            | Description                                                                        |
+| :------------------- | :--------------------------------------------------------------------------------- |
+| `adf/pipelines/`     | Contains Azure Data Factory pipeline definitions and orchestration configurations. |
+| `databricks/bronze/` | Contains notebooks and scripts for raw data ingestion.                             |
+| `databricks/silver/` | Contains notebooks and scripts for data cleansing and standardization.             |
+| `databricks/gold/`   | Contains notebooks and scripts for curated business datasets.                      |
+| `dbt/models/`        | Contains analytical data models.                                                   |
+| `dbt/tests/`         | Contains data quality and validation tests.                                        |
+| `dbt/macros/`        | Contains reusable SQL macros.                                                      |
+| `docs/architecture/` | Contains architecture diagrams and technical documentation.                        |
 
 ---
 
@@ -357,7 +344,7 @@ The vision of the **AdventWork Commercial Data Lakehouse** is to build a reliabl
 
 By combining Azure Data Factory, Azure Databricks, PySpark, Delta Lake, and dbt, the platform aims to establish a scalable data engineering solution following modern cloud data architecture principles.
 
-The ultimate goal is to provide a centralized and trustworthy data environment that supports commercial analytics, business intelligence, and data-driven decision-making.
+The ultimate goal is to provide a **centralized** and **law-cost** lakehouse environment that supports commercial analytics, business intelligence, and data-driven decision-making.
 
 ---
 
@@ -371,4 +358,4 @@ Through automated ingestion, distributed processing, layered data transformation
 
 ---
 
-*AdventWork Commercial Data Lakehouse — Modern Azure Data Engineering.*
+_AdventWork Commercial Data Lakehouse — Modern Azure Data Engineering._
