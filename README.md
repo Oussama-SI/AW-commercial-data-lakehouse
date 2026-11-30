@@ -29,12 +29,6 @@ The primary objective is to establish a centralized and scalable data platform t
               +------------------+
                        |
                        v
-              +------------------+
-              | Azure Databricks |
-              |  External Table  |
-              +------------------+
-                       |
-                       v
          +------------------------------+
          |      Azure Databricks        |
          |        Bronze Layer          |
