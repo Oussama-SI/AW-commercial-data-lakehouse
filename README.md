@@ -1,9 +1,3 @@
-# AdventWork Commercial Data Lakehouse
-
-An end-to-end Azure Data Engineering project for building a modern, scalable, and reliable commercial's data platform.
-
----
-
 ## Overview
 
 The **AdventWork Commercial Data Lakehouse** is designed to centralize, ingest, process, and transform commercial business data into structured, reliable, and analytics-ready datasets.
@@ -21,16 +15,6 @@ Built on Microsoft Azure, the solution leverages Azure Data Factory, Azure Datab
 The primary objective is to establish a centralized and scalable data platform that transforms operational business data into trusted, structured, and actionable insights.
 
 ---
-
-## Architecture
-
-The solution follows the **Medallion Architecture**, organizing data processing into three logical layers:
-
-| Layer  | Description   | Purpose                                                        |
-| :----- | :------------ | :------------------------------------------------------------- |
-| Bronze | Raw Data      | Ingest and preserve source data with minimal transformation.   |
-| Silver | Cleansed Data | Clean, standardize, validate, and transform raw datasets.      |
-| Gold   | Curated Data  | Produce business-oriented models and analytics-ready datasets. |
 
 ### Architecture Overview
 
@@ -99,6 +83,40 @@ The solution follows the **Medallion Architecture**, organizing data processing 
               Power BI : Reporting
 ```
 
+## Data Pipeline
+
+![Azure Data Factory Pipeline](docs/images/adf_data_pipeline.png)
+
+## Technology Stack
+
+The project uses the following technologies:
+
+| Category              | Technology                       |
+| :-------------------- | :------------------------------- |
+| Cloud Platform        | Microsoft Azure                  |
+| Source Database       | Azure SQL Database               |
+| Data Integration      | Azure Data Factory               |
+| Data Processing       | Azure Databricks                 |
+| Programming Languages | Python, PySpark, SQL             |
+| Storage               | Parquet, Delta Lake              |
+| Data Transformation   | dbt                              |
+| Data Architecture     | Medallion Architecture           |
+| Data Orchestration    | Azure Data Factory               |
+| Data Quality          | dbt Tests and PySpark Validation |
+| Data Modeling         | dbt                              |
+
+### Technology Overview
+
+- **Microsoft Azure:** Provides the cloud infrastructure for the data platform.
+- **Azure SQL Database:** Acts as the primary source of commercial business data.
+- **Azure Data Factory:** Manages and orchestrates data ingestion pipelines.
+- **Azure Databricks:** Provides the distributed processing environment.
+- **PySpark:** Implements scalable data transformations and processing logic.
+- **Delta Lake:** Provides reliable storage with transactional capabilities.
+- **dbt:** Supports analytical data modeling, testing, and documentation.
+
+---
+
 ### Medallion Architecture Layers
 
 #### 1. Bronze Layer – Raw Data
@@ -142,40 +160,6 @@ Key responsibilities:
 - Prepare datasets for reporting.
 - Support commercial performance analysis.
 - Deliver trusted data for business intelligence.
-
----
-
-## Data Pipeline
-
-![Azure Data Factory Pipeline](docs/images/adf_data_pipeline.png)
-
-## Technology Stack
-
-The project uses the following technologies:
-
-| Category              | Technology                       |
-| :-------------------- | :------------------------------- |
-| Cloud Platform        | Microsoft Azure                  |
-| Source Database       | Azure SQL Database               |
-| Data Integration      | Azure Data Factory               |
-| Data Processing       | Azure Databricks                 |
-| Programming Languages | Python, PySpark, SQL             |
-| Storage               | Parquet, Delta Lake              |
-| Data Transformation   | dbt                              |
-| Data Architecture     | Medallion Architecture           |
-| Data Orchestration    | Azure Data Factory               |
-| Data Quality          | dbt Tests and PySpark Validation |
-| Data Modeling         | dbt                              |
-
-### Technology Overview
-
-- **Microsoft Azure:** Provides the cloud infrastructure for the data platform.
-- **Azure SQL Database:** Acts as the primary source of commercial business data.
-- **Azure Data Factory:** Manages and orchestrates data ingestion pipelines.
-- **Azure Databricks:** Provides the distributed processing environment.
-- **PySpark:** Implements scalable data transformations and processing logic.
-- **Delta Lake:** Provides reliable storage with transactional capabilities.
-- **dbt:** Supports analytical data modeling, testing, and documentation.
 
 ---
 
