@@ -14,8 +14,6 @@ Built on Microsoft Azure, the solution leverages Azure Data Factory, Azure Datab
 
 The primary objective is to establish a centralized and scalable data platform that transforms operational business data into trusted, structured, and actionable insights.
 
----
-
 ### Architecture Overview
 
 ```text
@@ -114,8 +112,6 @@ The project uses the following technologies:
 - **PySpark:** Implements scalable data transformations and processing logic.
 - **Delta Lake:** Provides reliable storage with transactional capabilities.
 - **dbt:** Supports analytical data modeling, testing, and documentation.
-
----
 
 ### Medallion Architecture Layers
 
