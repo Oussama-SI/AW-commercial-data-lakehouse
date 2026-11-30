@@ -14,7 +14,7 @@ Built on Microsoft Azure, the solution leverages Azure Data Factory, Azure Datab
 
 The primary objective is to establish a centralized and scalable data platform that transforms operational business data into trusted, structured, and actionable insights.
 
-### Architecture Overview
+## Architecture Overview
 
 ```text
                  SOURCE SYSTEM
@@ -103,7 +103,7 @@ The project uses the following technologies:
 | Data Quality          | dbt Tests and PySpark Validation |
 | Data Modeling         | dbt                              |
 
-### Technology Overview
+## Technology Overview
 
 - **Microsoft Azure:** Provides the cloud infrastructure for the data platform.
 - **Azure SQL Database:** Acts as the primary source of commercial business data.
