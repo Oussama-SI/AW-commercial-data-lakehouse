@@ -6,16 +6,12 @@ logs/
 # Distribution / packaging
 .Python
 build/
-develop-eggs/
+data/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
 var/
+
+# Duckdb discovery
+database/
 
 pip-log.txt
 

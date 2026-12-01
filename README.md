@@ -23,10 +23,10 @@ The primary objective is to establish a centralized and scalable data platform t
               +------------------+
                        |
                        v
-      +---------------------------------------+
-      |               ADLS Gen2               |
-      |  Container/raw/IngestionDay/*.parquet |
-      +---------------------------------------+
+    +---------------------------------------+
+    |               ADLS Gen2               |
+    |  Container/raw/IngestionDay/*.parquet |
+    +---------------------------------------+
                        |
                        v
          +------------------------------+
@@ -52,24 +52,24 @@ The primary objective is to establish a centralized and scalable data platform t
                        | Unit Tests and Data Validation
                        |
                        v
-        +--------------------------------+
-        |           GOLD LAYER           |
-        |         dbt Marts layer        |
-        |                                |
-        |  - Curated Data models         |
-        |  - Business transformations    |
-        |  - Analytical datasets         |
-        +--------------------------------+
+       +--------------------------------+
+       |           GOLD LAYER           |
+       |         dbt Marts layer        |
+       |                                |
+       |  - Curated Data models         |
+       |  - Business transformations    |
+       |  - Analytical datasets         |
+       +--------------------------------+
                        |
                        | Testing & Docs
                        |
                        v
-        +---------------------------+
-        |  Pwer BI : Semantic Model |
-        |           DAX             |
-        |    Calculation groups     |
-        |    User friendly names    |
-        +---------------------------+
+          +---------------------------+
+          |  Pwer BI : Semantic Model |
+          |           DAX             |
+          |    Calculation groups     |
+          |    User friendly names    |
+          +---------------------------+
                        |
                        v
               Power BI : Reporting
