@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "GetTables",
+				"name": "get_tables",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
@@ -33,7 +33,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "set folder name",
+						"activity": "set_folder_name",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -42,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('GetTables').output.value",
+						"value": "@activity('get_tables').output.value",
 						"type": "Expression"
 					},
 					"isSequential": false,
@@ -147,7 +147,10 @@
 										"value": "@variables('folder_name')",
 										"type": "Expression"
 									},
-									"p_filename": "@concat(item().table_schema, '.', item().table_name, '.parquet')"
+									"p_filename": {
+										"value": "@concat(item().table_schema, '.', item().table_name, '.parquet')",
+										"type": "Expression"
+									}
 								}
 							},
 							"linkedServiceName": {
@@ -194,11 +197,11 @@
 				}
 			},
 			{
-				"name": "set folder name",
+				"name": "set_folder_name",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
-						"activity": "GetTables",
+						"activity": "get_tables",
 						"dependencyConditions": [
 							"Succeeded"
 						]
