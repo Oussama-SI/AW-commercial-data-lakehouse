@@ -15,6 +15,11 @@ database/
 
 pip-log.txt
 
+# infra
+terraform/.terraform
+terraform/terraform.tfvars
+terraform/*.lock.hcl
+
 # unit test
 cover/
 
