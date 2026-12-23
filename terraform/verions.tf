@@ -18,6 +18,8 @@ provider "azurerm" {
   features {}
   subscription_id = var.subscription_id
   tenant_id       = var.tenant_id
+  client_id       = var.auth_client_id
+  client_secret   = var.auth_client_secret
 }
 
 provider "databricks" {

@@ -6,6 +6,15 @@ variable "tenant_id" {
   type = string
 }
 
+variable "auth_client_id" {
+  type = string
+}
+
+variable "auth_client_secret" {
+  type      = string
+  sensitive = true
+}
+
 variable "location_primary" {
   type    = string
   default = "eastus"
@@ -44,13 +53,13 @@ variable "sql_ad_admin_object_id" {
   type = string
 }
 
-variable "key_vault_admin_object_id" {
-  type = string
-}
+# variable "key_vault_admin_object_id" {
+#   type = string
+# }
 
 variable "tags" {
   type = map(string)
   default = {
-    Data = ""
+    Data = "dev"
   }
 }

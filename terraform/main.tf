@@ -17,18 +17,18 @@ resource "azurerm_databricks_access_connector" "training" {
 }
 
 resource "azurerm_databricks_workspace" "training" {
-  name                        = "dbx-webillian-training"
+  name                        = "dbx-oussama18bourrous"
   resource_group_name         = azurerm_resource_group.training.name
   location                    = azurerm_resource_group.training.location
   sku                         = "premium"
   managed_resource_group_name = var.databricks_managed_rg_name
 
-  public_network_access_enabled         = true
-  network_security_group_rules_required = "NoAzureDatabricksRules"
+  public_network_access_enabled = true
+  # network_security_group_rules_required = "NoAzureDatabricksRules"
 
   custom_parameters {
     no_public_ip             = true
-    storage_account_name     = "dbstorage332qldg74rli4"
+    storage_account_name     = "dbxst2026x7k92m4q"
     storage_account_sku_name = "Standard_ZRS"
     #     virtual_network_address_prefix = "10.139"
     nat_gateway_name = "nat-gateway"
@@ -38,8 +38,10 @@ resource "azurerm_databricks_workspace" "training" {
   tags = var.tags
 }
 
+### ADF =========================================================
+
 resource "azurerm_data_factory" "training" {
-  name                   = "adf-adventWork"
+  name                   = "adf-oussama18bourrous"
   location               = azurerm_resource_group.training.location
   resource_group_name    = azurerm_resource_group.training.name
   public_network_enabled = true
@@ -108,6 +110,8 @@ resource "azurerm_data_factory" "training" {
 #   ]
 # }
 
+### Key Vault ================================================
+
 resource "azurerm_key_vault" "kv_dbx_training" {
   name                          = "kv-dbx-training"
   location                      = azurerm_resource_group.training.location
@@ -135,8 +139,10 @@ resource "azurerm_role_assignment" "dbx_kv_secrets_user" {
   principal_id         = azurerm_databricks_access_connector.training.identity[0].principal_id
 }
 
+### storage account ===========================================
+
 resource "azurerm_storage_account" "training" {
-  name                             = "sadbxoussama"
+  name                             = "sadeoussama18bourrous"
   resource_group_name              = azurerm_resource_group.training.name
   location                         = azurerm_resource_group.training.location
   account_tier                     = "Standard"
@@ -165,8 +171,17 @@ resource "azurerm_storage_account" "training" {
   }
 }
 
+resource "azurerm_storage_container" "adventwork" {
+  name                  = "cnt-dbx-adventwork"
+  storage_account_id    = azurerm_storage_account.training.id
+  container_access_type = "private"
+}
+
+
+### Database ===========================================================
+
 resource "azurerm_mssql_server" "training" {
-  name                          = "db-server-webelian-training"
+  name                          = "db-server-oussama-training"
   resource_group_name           = azurerm_resource_group.training.name
   location                      = var.location_sql
   version                       = "12.0"

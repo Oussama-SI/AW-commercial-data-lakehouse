@@ -18,7 +18,8 @@ pip-log.txt
 # infra
 terraform/.terraform
 terraform/terraform.tfvars
-terraform/*.lock.hcl
+terraform/*.lock.*
+terraform/*.tfstate*
 
 # unit test
 cover/
