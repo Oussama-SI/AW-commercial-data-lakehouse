@@ -5,8 +5,11 @@
 		"annotations": [],
 		"type": "AzureBlobFS",
 		"typeProperties": {
-			"url": "https://sadbxoussama.dfs.core.windows.net/",
-			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEZFRDhERDBBLUJEQzMtNEQ1NC05NEVDLTcxRTYzMzQ5MEY4Ml9lNzZhM2E0OC0yZjYzLTQ2MmEtYjEyOC04OTNjMjEyYjAwZGMiDQp9"
+			"url": "https://sadeoussama18bourrous.dfs.core.windows.net/",
+			"tenant": "6f53d243-128b-4a43-ad83-d52cdff09329",
+			"servicePrincipalId": "1f5a7be1-c587-45af-9d2c-b27797b27690",
+			"servicePrincipalCredentialType": "ServicePrincipalKey",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQEJBNzI1RTRDLUEyOTYtNDYxQi1BMUVBLUIyNzQzNTcwQUM2OF8wMWRlZGY0Ny1hMzFjLTQyN2ItYjEwMi00MWY3NjhhMmIzYWUiDQp9"
 		}
 	}
 }
