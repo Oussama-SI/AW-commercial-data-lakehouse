@@ -1,0 +1,13 @@
+{
+	"name": "LS_Aw_Webillian",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405607057466057.17.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/66fe53d9-8fd5-4464-94c2-5eb64f854bd1/resourceGroups/rg-dbx-training/providers/Microsoft.Databricks/workspaces/dbx-oussama18bourrous",
+			"existingClusterId": "1223-135921-z8anscde"
+		}
+	}
+}
