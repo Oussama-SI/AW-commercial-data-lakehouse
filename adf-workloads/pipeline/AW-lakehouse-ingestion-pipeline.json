@@ -152,10 +152,6 @@
 										"type": "Expression"
 									}
 								}
-							},
-							"linkedServiceName": {
-								"referenceName": "sbx_webilllian_training",
-								"type": "LinkedServiceReference"
 							}
 						}
 					]
