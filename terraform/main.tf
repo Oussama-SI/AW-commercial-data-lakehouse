@@ -34,7 +34,6 @@ resource "azurerm_databricks_workspace" "training" {
     nat_gateway_name = "nat-gateway"
     public_ip_name   = "nat-gw-public-ip"
   }
-
   tags = var.tags
 }
 
@@ -143,7 +142,13 @@ resource "azurerm_key_vault" "kv_dbx_training" {
 resource "azurerm_role_assignment" "dbx_kv_secrets_user" {
   scope                = azurerm_key_vault.kv_dbx_training.id
   role_definition_name = "Key Vault Secrets User"
-  principal_id         = azurerm_databricks_access_connector.training.identity[0].principal_id
+  principal_id         = azurerm_data_factory.training.identity[0].principal_id
+}
+
+resource "azurerm_role_assignment" "my_kv_secrets_officer" {
+  scope                = azurerm_key_vault.kv_dbx_training.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = var.portal_user_object_id
 }
 
 ### storage account ===========================================
