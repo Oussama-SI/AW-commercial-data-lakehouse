@@ -38,6 +38,13 @@ resource "azurerm_databricks_workspace" "training" {
   tags = var.tags
 }
 
+resource "azurerm_role_assignment" "adf_contributor" {
+  scope                = azurerm_databricks_workspace.training.id
+  role_definition_name = "Contributor"
+  principal_id         = azurerm_data_factory.training.identity[0].principal_id
+  principal_type       = "ServicePrincipal"
+}
+
 ### ADF =========================================================
 
 resource "azurerm_data_factory" "training" {

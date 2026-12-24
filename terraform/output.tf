@@ -6,6 +6,10 @@ output "databricks_workspace_id" {
   value = azurerm_databricks_workspace.training.id
 }
 
+output "oussama_dbx_adf_system_asigned_id" {
+  value = azurerm_data_factory.training.identity[0].principal_id
+}
+
 output "data_factory_principal_id" {
   value = azurerm_data_factory.training.identity[0].principal_id
 }
