@@ -152,6 +152,10 @@
 										"type": "Expression"
 									}
 								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_Aw_Webillian",
+								"type": "LinkedServiceReference"
 							}
 						}
 					]
